@@ -1,0 +1,1332 @@
+{
+    "_id": "25kSD__gW",
+    "name": "5 - Save File",
+    "description": "5 - Save File",
+    "tags": "",
+    "flowPlugins": [
+        {
+            "name": "Apply Radarr Naming Policy",
+            "sourceRepo": "Community",
+            "pluginName": "applyRadarrOrSonarrNamingPolicy",
+            "version": "1.0.0",
+            "id": "7PbDR-HLa",
+            "position": {
+                "x": 612,
+                "y": 3120
+            },
+            "fpEnabled": true,
+            "inputsDB": {
+                "arr": "radarr",
+                "arr_api_key": "{{{args.userVariables.library.radarr_api_key}}}",
+                "arr_host": "{{{args.userVariables.library.radarr_url}}}"
+            }
+        },
+        {
+            "name": "Notify Radarr",
+            "sourceRepo": "Community",
+            "pluginName": "notifyRadarrOrSonarr",
+            "version": "2.0.0",
+            "id": "fPiqoJKja",
+            "position": {
+                "x": 588,
+                "y": 3204
+            },
+            "fpEnabled": true,
+            "inputsDB": {
+                "arr": "radarr",
+                "arr_api_key": "{{{args.userVariables.library.radarr_api_key}}}",
+                "arr_host": "{{{args.userVariables.library.radarr_url}}}"
+            }
+        },
+        {
+            "name": "Radarr Can't find file",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "id": "CFpWssCT7",
+            "position": {
+                "x": 360,
+                "y": 3144
+            },
+            "fpEnabled": true
+        },
+        {
+            "name": "Notify Radarr",
+            "sourceRepo": "Community",
+            "pluginName": "notifyRadarrOrSonarr",
+            "version": "2.0.0",
+            "id": "dUf3SrEgZ",
+            "position": {
+                "x": 636,
+                "y": 3036
+            },
+            "fpEnabled": true,
+            "inputsDB": {
+                "arr": "radarr",
+                "arr_api_key": "{{{args.userVariables.library.radarr_api_key}}}",
+                "arr_host": "{{{args.userVariables.library.radarr_url}}}"
+            }
+        },
+        {
+            "name": "Sonarr Success",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "id": "CJzKoxmAy",
+            "position": {
+                "x": 516,
+                "y": 2736
+            },
+            "fpEnabled": true
+        },
+        {
+            "name": "Notify Sonarr",
+            "sourceRepo": "Community",
+            "pluginName": "notifyRadarrOrSonarr",
+            "version": "2.0.0",
+            "id": "DbOPiKZ_6",
+            "position": {
+                "x": 360,
+                "y": 2640
+            },
+            "fpEnabled": true,
+            "inputsDB": {
+                "arr": "sonarr",
+                "arr_api_key": "{{{args.userVariables.library.sonarr_api_key}}}",
+                "arr_host": "{{{args.userVariables.library.sonarr_url}}}"
+            }
+        },
+        {
+            "name": "Radarr URL is set",
+            "sourceRepo": "Community",
+            "pluginName": "checkFlowVariable",
+            "version": "1.0.0",
+            "id": "CRxJVWe_I",
+            "position": {
+                "x": 828,
+                "y": 2940
+            },
+            "fpEnabled": true,
+            "inputsDB": {
+                "variable": "{{{args.userVariables.library.radarr_url}}}",
+                "condition": "!="
+            }
+        },
+        {
+            "name": "Save File - Set Original Date Nothing to do ℹ️",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "-haG6Y0XK",
+            "position": {
+                "x": 735.8674632369399,
+                "y": 1118.5236160169923
+            }
+        },
+        {
+            "name": "Save File - Set Flow Variable error_too_small 🎯",
+            "sourceRepo": "Community",
+            "pluginName": "setFlowVariable",
+            "version": "1.0.0",
+            "inputsDB": {
+                "variable": "error_too_small",
+                "value": "true"
+            },
+            "fpEnabled": true,
+            "id": "iqAYaGbH5",
+            "position": {
+                "x": 1051.3326381902598,
+                "y": 944.3291235164467
+            }
+        },
+        {
+            "name": "Save File - Duration is too long! Review! 🚨",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "hpRkbXzjY",
+            "position": {
+                "x": 1276.993653927107,
+                "y": 584.6883467256
+            }
+        },
+        {
+            "name": "Save File - Duration is too short! Review! 🚨",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "6lZzh0p4l",
+            "position": {
+                "x": 1113.9794823570612,
+                "y": 582.3902805243932
+            }
+        },
+        {
+            "name": "ℹ️ test_mode keeps the original file so you can keep testing.  It's a library variable",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "LITG_eL7g",
+            "position": {
+                "x": 497.3656250990721,
+                "y": 2150.890942230668
+            }
+        },
+        {
+            "name": "ℹ️Tries to keep the file creation date the same",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "kBNmFr8tz",
+            "position": {
+                "x": 423.2038390978787,
+                "y": 1047.6887314442997
+            }
+        },
+        {
+            "name": "🎆🎆🎆 DONE! 🎆🎆🎆",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "ko1ZB0KWL",
+            "position": {
+                "x": 828,
+                "y": 3564
+            }
+        },
+        {
+            "name": "Save File - File was Processed, no low_bitrate_skip ✅",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "PHgETIBKh",
+            "position": {
+                "x": 912,
+                "y": 1620
+            }
+        },
+        {
+            "name": "Save File - Set Original Date OK! ✅",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "YWLRovZu7",
+            "position": {
+                "x": 571.0866781202577,
+                "y": 1122.1507041452783
+            }
+        },
+        {
+            "name": "Save File - Health Check OK! ✅",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "YyvG6_rBr",
+            "position": {
+                "x": 735.0871437791284,
+                "y": 1306.7369010570765
+            }
+        },
+        {
+            "name": "Save File - Size Ratio OK! ✅",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "_vM2GL-vY",
+            "position": {
+                "x": 823.7760031514574,
+                "y": 851.8864101820333
+            }
+        },
+        {
+            "name": "Save File - Duration Check OK! ✅",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "T_jqvdpWw",
+            "position": {
+                "x": 860.6796628070427,
+                "y": 581.2846194818692
+            }
+        },
+        {
+            "name": "Save File - File is not mkv ✅",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "p3X5chJrI",
+            "position": {
+                "x": 900,
+                "y": 228
+            }
+        },
+        {
+            "name": "Save File - Can't Set Original Date! ⚠️⚠️",
+            "sourceRepo": "Community",
+            "pluginName": "resetFlowError",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "DnbO3Fq5r",
+            "position": {
+                "x": 891.7915306075276,
+                "y": 1119.3533997835332
+            }
+        },
+        {
+            "name": "Save File - File is too low bitrate to encode video ℹ️ℹ️ℹ️",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "FrHoTizWG",
+            "position": {
+                "x": 660,
+                "y": 1644
+            }
+        },
+        {
+            "name": "Save File - Fail Health Check 🚨🚨",
+            "sourceRepo": "Community",
+            "pluginName": "failFlow",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "GFaiKVWlv",
+            "position": {
+                "x": 896.1153751393423,
+                "y": 1262.1440040523944
+            }
+        },
+        {
+            "name": "Save File - File is too small! 🚨",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "Y2pHAz8_D",
+            "position": {
+                "x": 1049.7619997636268,
+                "y": 851.8381099036997
+            }
+        },
+        {
+            "name": "Save File - File is too large! 🚨",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "20dP3eM-g",
+            "position": {
+                "x": 1260,
+                "y": 840
+            }
+        },
+        {
+            "name": "Save File - MKVPropEdit done ✅",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "ZxTV8ok64",
+            "position": {
+                "x": 712.4505716850141,
+                "y": 399.8379788002814
+            }
+        },
+        {
+            "name": "Save File - File is .mkv ✅",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "djauVgTtM",
+            "position": {
+                "x": 711.678090200333,
+                "y": 191.6578887445998
+            }
+        },
+        {
+            "name": "Save File - Start 🚀",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "KM3GG8qTW",
+            "position": {
+                "x": 876,
+                "y": 0
+            }
+        },
+        {
+            "name": "Save File - Check File Extension mkv ⏳",
+            "sourceRepo": "Community",
+            "pluginName": "checkFileExtension",
+            "version": "1.0.0",
+            "inputsDB": {
+                "extensions": "mkv"
+            },
+            "fpEnabled": true,
+            "id": "CXtJf1P-D",
+            "position": {
+                "x": 876,
+                "y": 120
+            }
+        },
+        {
+            "name": "Save File - Run MKVPropEdit ⏳",
+            "sourceRepo": "Community",
+            "pluginName": "runMkvPropEdit",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "3lzJCICtW",
+            "position": {
+                "x": 711.9503380659661,
+                "y": 268.64314446123984
+            }
+        },
+        {
+            "name": "Save File - MKVPropEdit Fail! 🚨🚨",
+            "sourceRepo": "Community",
+            "pluginName": "failFlow",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "-trnfSF7s",
+            "position": {
+                "x": 811.4164686189,
+                "y": 348.7142813303713
+            }
+        },
+        {
+            "name": "Save File - Compare File Duration Ratio ⏳",
+            "sourceRepo": "Community",
+            "pluginName": "compareFileDurationRatio",
+            "version": "1.0.0",
+            "inputsDB": {
+                "greaterThan": "{{{args.variables.user.fl_min_duration_limit}}}",
+                "lessThan": "{{{args.variables.user.fl_max_duration_limit}}}"
+            },
+            "fpEnabled": true,
+            "id": "NsPaSlbgC",
+            "position": {
+                "x": 898.394104579493,
+                "y": 495.40926538401106
+            }
+        },
+        {
+            "name": "Save File - Compare File Size Ratio ⏳",
+            "sourceRepo": "Community",
+            "pluginName": "compareFileSizeRatio",
+            "version": "2.0.0",
+            "inputsDB": {
+                "greaterThan": "3",
+                "lessThan": "103"
+            },
+            "fpEnabled": true,
+            "id": "uQtHoPm5n",
+            "position": {
+                "x": 861.298494075597,
+                "y": 755.3894638866394
+            }
+        },
+        {
+            "name": "Save File - Run Health Check ⏳",
+            "sourceRepo": "Community",
+            "pluginName": "runHealthCheck",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "qKbwt5GM1",
+            "position": {
+                "x": 735.3025564868979,
+                "y": 1210.4132005242827
+            }
+        },
+        {
+            "name": "Save File - Set Original Date ⏳",
+            "sourceRepo": "Community",
+            "pluginName": "runClassicTranscodePlugin",
+            "version": "2.0.0",
+            "inputsDB": {
+                "pluginSourceId": "Community:Tdarr_Plugin_z80t_keep_original_date"
+            },
+            "fpEnabled": true,
+            "id": "55e9r2oAv",
+            "position": {
+                "x": 665.3643482042935,
+                "y": 1035.6566348059243
+            }
+        },
+        {
+            "name": "Save File - Check Variable - low_bitrate_skip 🔍",
+            "sourceRepo": "Community",
+            "pluginName": "checkFlowVariable",
+            "version": "1.0.0",
+            "inputsDB": {
+                "variable": "{{{args.variables.user.low_bitrate_skip}}}",
+                "value": "true"
+            },
+            "fpEnabled": true,
+            "id": "Xzzidp1G7",
+            "position": {
+                "x": 744,
+                "y": 1500
+            }
+        },
+        {
+            "name": "ℹ️Update bitrate info for mkv\nWouldn't mind a way to update metadata with the correct info.  Would be a good upgrade",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "C3Qd6CXz0",
+            "position": {
+                "x": 619.4759200517659,
+                "y": 9.088523426891811
+            }
+        },
+        {
+            "name": "ℹ️ Informatinoal to let you know video stream wasn't encoded, due to the target bitrate being too close to the original bitrate.",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "L7Xk11wZZ",
+            "position": {
+                "x": 501.3287366318714,
+                "y": 1949.1077172068105
+            }
+        },
+        {
+            "name": "Save File - Set Flow Variable error_duration 🎯",
+            "sourceRepo": "Community",
+            "pluginName": "setFlowVariable",
+            "version": "1.0.0",
+            "inputsDB": {
+                "variable": "error_duration",
+                "value": "true"
+            },
+            "fpEnabled": true,
+            "id": "qcSGtav7m",
+            "position": {
+                "x": 1194.0619052004968,
+                "y": 669.4176454609469
+            }
+        },
+        {
+            "name": "Replace Original File",
+            "sourceRepo": "Community",
+            "pluginName": "replaceOriginalFile",
+            "version": "1.0.0",
+            "id": "L_97rKeHA",
+            "position": {
+                "x": 816,
+                "y": 2208
+            },
+            "fpEnabled": true
+        },
+        {
+            "name": "Replace Original File Complete ✅",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "id": "oZQUK2syL",
+            "position": {
+                "x": 816,
+                "y": 2268
+            },
+            "fpEnabled": true
+        },
+        {
+            "name": "Sonarr URL is set",
+            "sourceRepo": "Community",
+            "pluginName": "checkFlowVariable",
+            "version": "1.0.0",
+            "id": "00pn30vQL",
+            "position": {
+                "x": 900,
+                "y": 2436
+            },
+            "fpEnabled": true,
+            "inputsDB": {
+                "variable": "{{{args.userVariables.library.sonarr_url}}}",
+                "condition": "!="
+            }
+        },
+        {
+            "name": "Apply Sonarr Naming Policy",
+            "sourceRepo": "Community",
+            "pluginName": "applyRadarrOrSonarrNamingPolicy",
+            "version": "1.0.0",
+            "id": "Fj96igaZ6",
+            "position": {
+                "x": 360,
+                "y": 2532
+            },
+            "fpEnabled": true,
+            "inputsDB": {
+                "arr": "sonarr",
+                "arr_api_key": "{{{args.userVariables.library.sonarr_api_key}}}",
+                "arr_host": "{{{args.userVariables.library.sonarr_url}}}"
+            }
+        },
+        {
+            "name": "Notify Sonarr",
+            "sourceRepo": "Community",
+            "pluginName": "notifyRadarrOrSonarr",
+            "version": "2.0.0",
+            "id": "4KhGKiw8-",
+            "position": {
+                "x": 360,
+                "y": 2448
+            },
+            "fpEnabled": true,
+            "inputsDB": {
+                "arr": "sonarr",
+                "arr_api_key": "{{{args.userVariables.library.sonarr_api_key}}}",
+                "arr_host": "{{{args.userVariables.library.sonarr_url}}}"
+            }
+        },
+        {
+            "name": "Sonarr Can't Find File",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "id": "P08z2ydYI",
+            "position": {
+                "x": 624,
+                "y": 2640
+            },
+            "fpEnabled": true
+        },
+        {
+            "name": "Radarr Success",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "id": "-xlxRjpGR",
+            "position": {
+                "x": 660,
+                "y": 3384
+            },
+            "fpEnabled": true
+        },
+        {
+            "name": "Clear Job Cache",
+            "sourceRepo": "Community",
+            "pluginName": "clearCache",
+            "version": "1.0.0",
+            "id": "O6n_9PgZn",
+            "position": {
+                "x": 876,
+                "y": 60
+            },
+            "fpEnabled": true
+        },
+        {
+            "name": "Sonarr Error",
+            "sourceRepo": "Community",
+            "pluginName": "resetFlowError",
+            "version": "1.0.0",
+            "id": "4NQvig9mA",
+            "position": {
+                "x": 660,
+                "y": 2556
+            },
+            "fpEnabled": true
+        },
+        {
+            "name": "Radarr Failed",
+            "sourceRepo": "Community",
+            "pluginName": "resetFlowError",
+            "version": "1.0.0",
+            "id": "1acI6_RBW",
+            "position": {
+                "x": 828,
+                "y": 3132
+            },
+            "fpEnabled": true
+        },
+        {
+            "name": "Delete File Reset Error",
+            "sourceRepo": "Community",
+            "pluginName": "resetFlowError",
+            "version": "1.0.0",
+            "id": "5g2s2lO3N",
+            "position": {
+                "x": 1212,
+                "y": 2172
+            },
+            "fpEnabled": true
+        },
+        {
+            "name": "Clear Cache",
+            "sourceRepo": "Community",
+            "pluginName": "clearCache",
+            "version": "1.0.0",
+            "id": "QaASEpYMH",
+            "position": {
+                "x": 1212,
+                "y": 2232
+            },
+            "fpEnabled": true
+        },
+        {
+            "name": "Delete Working File",
+            "sourceRepo": "Community",
+            "pluginName": "deleteFile",
+            "version": "1.0.0",
+            "id": "81hB71m_s",
+            "position": {
+                "x": 1212,
+                "y": 2304
+            },
+            "fpEnabled": true,
+            "inputsDB": {
+                "deleteWorkingFileIfOriginal": "false"
+            }
+        },
+        {
+            "name": "Delete File",
+            "sourceRepo": "Community",
+            "pluginName": "deleteFile",
+            "version": "1.0.0",
+            "id": "Zzq_gAa1k",
+            "position": {
+                "x": 1212,
+                "y": 2364
+            },
+            "fpEnabled": true,
+            "inputsDB": {
+                "fileToDelete": "originalFile",
+                "deleteParentFolderIfEmpty": "true"
+            }
+        },
+        {
+            "name": "Remove From Tdarr",
+            "sourceRepo": "Community",
+            "pluginName": "removeFromTdarr",
+            "version": "1.0.0",
+            "id": "byaEmL7Rb",
+            "position": {
+                "x": 1212,
+                "y": 2412
+            },
+            "fpEnabled": true
+        },
+        {
+            "name": "Cancel Transcode",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "id": "HfFdLWFpr",
+            "position": {
+                "x": 1032,
+                "y": 3324
+            },
+            "fpEnabled": true
+        },
+        {
+            "name": "Clear Cache",
+            "sourceRepo": "Community",
+            "pluginName": "clearCache",
+            "version": "1.0.0",
+            "id": "dpOmdRhn0",
+            "position": {
+                "x": 1032,
+                "y": 3480
+            },
+            "fpEnabled": true
+        },
+        {
+            "name": "Cancel Transcode",
+            "sourceRepo": "Community",
+            "pluginName": "goToFlow",
+            "version": "2.0.0",
+            "id": "ioZuf02dt",
+            "position": {
+                "x": 1260,
+                "y": 948
+            },
+            "fpEnabled": true,
+            "inputsDB": {
+                "flowId": "25kSD__gW",
+                "pluginId": "HfFdLWFpr"
+            }
+        },
+        {
+            "name": "Reset Flow Error",
+            "sourceRepo": "Community",
+            "pluginName": "resetFlowError",
+            "version": "1.0.0",
+            "id": "aBVPcUDQ5",
+            "position": {
+                "x": 1032,
+                "y": 3372
+            },
+            "fpEnabled": true
+        },
+        {
+            "name": "Set Original File",
+            "sourceRepo": "Community",
+            "pluginName": "setOriginalFile",
+            "version": "1.0.0",
+            "id": "MlbDwz5d4",
+            "position": {
+                "x": 1032,
+                "y": 3432
+            },
+            "fpEnabled": true
+        }
+    ],
+    "flowEdges": [
+        {
+            "source": "3lzJCICtW",
+            "sourceHandle": "err1",
+            "target": "-trnfSF7s",
+            "targetHandle": null,
+            "id": "lWLdkr3nC"
+        },
+        {
+            "source": "CXtJf1P-D",
+            "sourceHandle": "1",
+            "target": "djauVgTtM",
+            "targetHandle": null,
+            "id": "zdAQWfAJT"
+        },
+        {
+            "source": "djauVgTtM",
+            "sourceHandle": "1",
+            "target": "3lzJCICtW",
+            "targetHandle": null,
+            "id": "q5IUnjBv4"
+        },
+        {
+            "source": "3lzJCICtW",
+            "sourceHandle": "1",
+            "target": "ZxTV8ok64",
+            "targetHandle": null,
+            "id": "9Frxi2UV8"
+        },
+        {
+            "source": "ZxTV8ok64",
+            "sourceHandle": "1",
+            "target": "NsPaSlbgC",
+            "targetHandle": null,
+            "id": "z8iWbmTVV"
+        },
+        {
+            "source": "uQtHoPm5n",
+            "sourceHandle": "2",
+            "target": "Y2pHAz8_D",
+            "targetHandle": null,
+            "id": "d3qynr9Nl"
+        },
+        {
+            "source": "uQtHoPm5n",
+            "sourceHandle": "3",
+            "target": "20dP3eM-g",
+            "targetHandle": null,
+            "id": "rAirx6vwC"
+        },
+        {
+            "source": "qKbwt5GM1",
+            "sourceHandle": "err1",
+            "target": "GFaiKVWlv",
+            "targetHandle": null,
+            "id": "G3BeFWoCC"
+        },
+        {
+            "source": "Xzzidp1G7",
+            "sourceHandle": "1",
+            "target": "FrHoTizWG",
+            "targetHandle": null,
+            "id": "lMU5ETysZ"
+        },
+        {
+            "source": "55e9r2oAv",
+            "sourceHandle": "err1",
+            "target": "DnbO3Fq5r",
+            "targetHandle": null,
+            "id": "uI7RUPC-2"
+        },
+        {
+            "source": "CXtJf1P-D",
+            "sourceHandle": "2",
+            "target": "p3X5chJrI",
+            "targetHandle": null,
+            "id": "UkjXjL2Sv"
+        },
+        {
+            "source": "p3X5chJrI",
+            "sourceHandle": "1",
+            "target": "NsPaSlbgC",
+            "targetHandle": null,
+            "id": "ja3GtTxKJ"
+        },
+        {
+            "source": "NsPaSlbgC",
+            "sourceHandle": "1",
+            "target": "T_jqvdpWw",
+            "targetHandle": null,
+            "id": "cu3nrl5YU"
+        },
+        {
+            "source": "T_jqvdpWw",
+            "sourceHandle": "1",
+            "target": "uQtHoPm5n",
+            "targetHandle": null,
+            "id": "GhmHQzbpX"
+        },
+        {
+            "source": "uQtHoPm5n",
+            "sourceHandle": "1",
+            "target": "_vM2GL-vY",
+            "targetHandle": null,
+            "id": "mWG6rTaO8"
+        },
+        {
+            "source": "qKbwt5GM1",
+            "sourceHandle": "1",
+            "target": "YyvG6_rBr",
+            "targetHandle": null,
+            "id": "_07fSI5rK"
+        },
+        {
+            "source": "_vM2GL-vY",
+            "sourceHandle": "1",
+            "target": "55e9r2oAv",
+            "targetHandle": null,
+            "id": "EoTkx9n82"
+        },
+        {
+            "source": "55e9r2oAv",
+            "sourceHandle": "1",
+            "target": "YWLRovZu7",
+            "targetHandle": null,
+            "id": "AFXxwD2Fx"
+        },
+        {
+            "source": "YWLRovZu7",
+            "sourceHandle": "1",
+            "target": "qKbwt5GM1",
+            "targetHandle": null,
+            "id": "M6s4fmxbO"
+        },
+        {
+            "source": "Xzzidp1G7",
+            "sourceHandle": "2",
+            "target": "PHgETIBKh",
+            "targetHandle": null,
+            "id": "AGn_5TBYy"
+        },
+        {
+            "source": "DnbO3Fq5r",
+            "sourceHandle": "1",
+            "target": "qKbwt5GM1",
+            "targetHandle": null,
+            "id": "Nhj8pvK8h"
+        },
+        {
+            "source": "NsPaSlbgC",
+            "sourceHandle": "2",
+            "target": "6lZzh0p4l",
+            "targetHandle": null,
+            "id": "hxynPMxmB"
+        },
+        {
+            "source": "NsPaSlbgC",
+            "sourceHandle": "3",
+            "target": "hpRkbXzjY",
+            "targetHandle": null,
+            "id": "KMd09Irba"
+        },
+        {
+            "source": "6lZzh0p4l",
+            "sourceHandle": "1",
+            "target": "qcSGtav7m",
+            "targetHandle": null,
+            "id": "eDtogURBu"
+        },
+        {
+            "source": "hpRkbXzjY",
+            "sourceHandle": "1",
+            "target": "qcSGtav7m",
+            "targetHandle": null,
+            "id": "ImnhYBaoy"
+        },
+        {
+            "source": "qcSGtav7m",
+            "sourceHandle": "1",
+            "target": "uQtHoPm5n",
+            "targetHandle": null,
+            "id": "ygbeuh6b8"
+        },
+        {
+            "source": "Y2pHAz8_D",
+            "sourceHandle": "1",
+            "target": "iqAYaGbH5",
+            "targetHandle": null,
+            "id": "0yZ2xxu5X"
+        },
+        {
+            "source": "iqAYaGbH5",
+            "sourceHandle": "1",
+            "target": "55e9r2oAv",
+            "targetHandle": null,
+            "id": "KTDEeql1m"
+        },
+        {
+            "source": "55e9r2oAv",
+            "sourceHandle": "2",
+            "target": "-haG6Y0XK",
+            "targetHandle": null,
+            "id": "3s-FYSRy8"
+        },
+        {
+            "source": "-haG6Y0XK",
+            "sourceHandle": "1",
+            "target": "qKbwt5GM1",
+            "targetHandle": null,
+            "id": "6vjC-mkBA"
+        },
+        {
+            "source": "L_97rKeHA",
+            "sourceHandle": "1",
+            "target": "oZQUK2syL",
+            "targetHandle": null,
+            "id": "1kYjLmMiq"
+        },
+        {
+            "source": "YyvG6_rBr",
+            "sourceHandle": "1",
+            "target": "Xzzidp1G7",
+            "targetHandle": null,
+            "id": "370NuJK7U"
+        },
+        {
+            "source": "FrHoTizWG",
+            "sourceHandle": "1",
+            "target": "L_97rKeHA",
+            "targetHandle": null,
+            "id": "3eit3-u6P"
+        },
+        {
+            "source": "PHgETIBKh",
+            "sourceHandle": "1",
+            "target": "L_97rKeHA",
+            "targetHandle": null,
+            "id": "XILvy5Pcd"
+        },
+        {
+            "source": "00pn30vQL",
+            "sourceHandle": "1",
+            "target": "4KhGKiw8-",
+            "targetHandle": null,
+            "id": "BUQwuetoY"
+        },
+        {
+            "source": "4KhGKiw8-",
+            "sourceHandle": "1",
+            "target": "Fj96igaZ6",
+            "targetHandle": null,
+            "id": "mT5v8_JoT"
+        },
+        {
+            "source": "00pn30vQL",
+            "sourceHandle": "2",
+            "target": "CRxJVWe_I",
+            "targetHandle": null,
+            "id": "JzAoe3c-C"
+        },
+        {
+            "source": "Fj96igaZ6",
+            "sourceHandle": "1",
+            "target": "DbOPiKZ_6",
+            "targetHandle": null,
+            "id": "qQYG0qXkI"
+        },
+        {
+            "source": "Fj96igaZ6",
+            "sourceHandle": "2",
+            "target": "P08z2ydYI",
+            "targetHandle": null,
+            "id": "AuGLz8kL0"
+        },
+        {
+            "source": "4KhGKiw8-",
+            "sourceHandle": "2",
+            "target": "P08z2ydYI",
+            "targetHandle": null,
+            "id": "oVDkhf3Z5"
+        },
+        {
+            "source": "DbOPiKZ_6",
+            "sourceHandle": "2",
+            "target": "P08z2ydYI",
+            "targetHandle": null,
+            "id": "Vw_mLMGKi"
+        },
+        {
+            "source": "DbOPiKZ_6",
+            "sourceHandle": "1",
+            "target": "CJzKoxmAy",
+            "targetHandle": null,
+            "id": "sgjB494Jf"
+        },
+        {
+            "source": "CRxJVWe_I",
+            "sourceHandle": "2",
+            "target": "ko1ZB0KWL",
+            "targetHandle": null,
+            "id": "heHFngOPQ"
+        },
+        {
+            "source": "CRxJVWe_I",
+            "sourceHandle": "1",
+            "target": "dUf3SrEgZ",
+            "targetHandle": null,
+            "id": "S2iQu5-C8"
+        },
+        {
+            "source": "dUf3SrEgZ",
+            "sourceHandle": "2",
+            "target": "CFpWssCT7",
+            "targetHandle": null,
+            "id": "Vjyc7c4Kz"
+        },
+        {
+            "source": "dUf3SrEgZ",
+            "sourceHandle": "1",
+            "target": "7PbDR-HLa",
+            "targetHandle": null,
+            "id": "0oIcl7YNA"
+        },
+        {
+            "source": "7PbDR-HLa",
+            "sourceHandle": "1",
+            "target": "fPiqoJKja",
+            "targetHandle": null,
+            "id": "ccfFEmy9H"
+        },
+        {
+            "source": "7PbDR-HLa",
+            "sourceHandle": "2",
+            "target": "CFpWssCT7",
+            "targetHandle": null,
+            "id": "sjN0NWZaQ"
+        },
+        {
+            "source": "fPiqoJKja",
+            "sourceHandle": "2",
+            "target": "CFpWssCT7",
+            "targetHandle": null,
+            "id": "yKqO0TveZ"
+        },
+        {
+            "source": "CFpWssCT7",
+            "sourceHandle": "1",
+            "target": "ko1ZB0KWL",
+            "targetHandle": null,
+            "id": "uWOOL7epm"
+        },
+        {
+            "source": "fPiqoJKja",
+            "sourceHandle": "1",
+            "target": "-xlxRjpGR",
+            "targetHandle": null,
+            "id": "gN6YmHfz3"
+        },
+        {
+            "source": "-xlxRjpGR",
+            "sourceHandle": "1",
+            "target": "ko1ZB0KWL",
+            "targetHandle": null,
+            "id": "VyrMxe8Ij"
+        },
+        {
+            "source": "KM3GG8qTW",
+            "sourceHandle": "1",
+            "target": "O6n_9PgZn",
+            "targetHandle": null,
+            "id": "e28PxH7OW"
+        },
+        {
+            "source": "O6n_9PgZn",
+            "sourceHandle": "1",
+            "target": "CXtJf1P-D",
+            "targetHandle": null,
+            "id": "8zVdZNxps"
+        },
+        {
+            "source": "4KhGKiw8-",
+            "sourceHandle": "err1",
+            "target": "4NQvig9mA",
+            "targetHandle": null,
+            "id": "G6a7eFBtp"
+        },
+        {
+            "source": "Fj96igaZ6",
+            "sourceHandle": "err1",
+            "target": "4NQvig9mA",
+            "targetHandle": null,
+            "id": "PbTTh5vRw"
+        },
+        {
+            "source": "DbOPiKZ_6",
+            "sourceHandle": "err1",
+            "target": "4NQvig9mA",
+            "targetHandle": null,
+            "id": "1b_Ov7BzU"
+        },
+        {
+            "source": "4NQvig9mA",
+            "sourceHandle": "1",
+            "target": "CRxJVWe_I",
+            "targetHandle": null,
+            "id": "_NQ390eBn"
+        },
+        {
+            "source": "P08z2ydYI",
+            "sourceHandle": "1",
+            "target": "CRxJVWe_I",
+            "targetHandle": null,
+            "id": "D7ORNItPC"
+        },
+        {
+            "source": "CJzKoxmAy",
+            "sourceHandle": "1",
+            "target": "CRxJVWe_I",
+            "targetHandle": null,
+            "id": "CLv8_T4RH"
+        },
+        {
+            "source": "00pn30vQL",
+            "sourceHandle": "err1",
+            "target": "4NQvig9mA",
+            "targetHandle": null,
+            "id": "S0uX6L098"
+        },
+        {
+            "source": "dUf3SrEgZ",
+            "sourceHandle": "err1",
+            "target": "1acI6_RBW",
+            "targetHandle": null,
+            "id": "a4Kowx79o"
+        },
+        {
+            "source": "fPiqoJKja",
+            "sourceHandle": "err1",
+            "target": "1acI6_RBW",
+            "targetHandle": null,
+            "id": "aUlmTujT9"
+        },
+        {
+            "source": "7PbDR-HLa",
+            "sourceHandle": "err1",
+            "target": "1acI6_RBW",
+            "targetHandle": null,
+            "id": "QGIgG-l3S"
+        },
+        {
+            "source": "1acI6_RBW",
+            "sourceHandle": "1",
+            "target": "ko1ZB0KWL",
+            "targetHandle": null,
+            "id": "CUKZw1fLc"
+        },
+        {
+            "source": "CRxJVWe_I",
+            "sourceHandle": "err1",
+            "target": "1acI6_RBW",
+            "targetHandle": null,
+            "id": "ZI9YpElyI"
+        },
+        {
+            "source": "oZQUK2syL",
+            "sourceHandle": "1",
+            "target": "00pn30vQL",
+            "targetHandle": null,
+            "id": "G-3vJeeOm"
+        },
+        {
+            "source": "5g2s2lO3N",
+            "sourceHandle": "1",
+            "target": "QaASEpYMH",
+            "targetHandle": null,
+            "id": "5eqL9z_sZ"
+        },
+        {
+            "source": "QaASEpYMH",
+            "sourceHandle": "1",
+            "target": "81hB71m_s",
+            "targetHandle": null,
+            "id": "xxd60nTP7"
+        },
+        {
+            "source": "81hB71m_s",
+            "sourceHandle": "1",
+            "target": "Zzq_gAa1k",
+            "targetHandle": null,
+            "id": "68dmi9ItT"
+        },
+        {
+            "source": "Zzq_gAa1k",
+            "sourceHandle": "1",
+            "target": "byaEmL7Rb",
+            "targetHandle": null,
+            "id": "UmjO8YYgu"
+        },
+        {
+            "source": "byaEmL7Rb",
+            "sourceHandle": "1",
+            "target": "00pn30vQL",
+            "targetHandle": null,
+            "id": "DbLQlN3_k"
+        },
+        {
+            "source": "dpOmdRhn0",
+            "sourceHandle": "1",
+            "target": "ko1ZB0KWL",
+            "targetHandle": null,
+            "id": "S05mEaWBA"
+        },
+        {
+            "source": "20dP3eM-g",
+            "sourceHandle": "1",
+            "target": "ioZuf02dt",
+            "targetHandle": null,
+            "id": "ySBcnFo1_"
+        },
+        {
+            "source": "HfFdLWFpr",
+            "sourceHandle": "1",
+            "target": "aBVPcUDQ5",
+            "targetHandle": null,
+            "id": "7Jl0TJ1oX"
+        },
+        {
+            "source": "aBVPcUDQ5",
+            "sourceHandle": "1",
+            "target": "MlbDwz5d4",
+            "targetHandle": null,
+            "id": "sF7HDqV9C"
+        },
+        {
+            "source": "MlbDwz5d4",
+            "sourceHandle": "1",
+            "target": "dpOmdRhn0",
+            "targetHandle": null,
+            "id": "_BvzzG221"
+        }
+    ]
+}

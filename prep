@@ -1,0 +1,614 @@
+{
+    "_id": "6FNPwZs6M",
+    "name": "2 - Prep",
+    "description": "2 - Prep",
+    "tags": "",
+    "flowPlugins": [
+        {
+            "name": "Prep & Clean - Go to Flow 4 Video ➡️",
+            "sourceRepo": "Community",
+            "pluginName": "goToFlow",
+            "version": "2.0.0",
+            "inputsDB": {
+                "flowId": "px3PqFxVL",
+                "pluginId": "2OlpiKQ6y"
+            },
+            "fpEnabled": true,
+            "id": "_iFkU1C17",
+            "position": {
+                "x": 636,
+                "y": 192
+            }
+        },
+        {
+            "name": "ℹ️ Goal of this flow is to sort tracks, standardize the container and deal with anything that may cause an encode error later on.",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "6LmXwra96",
+            "position": {
+                "x": 984,
+                "y": -1056
+            }
+        },
+        {
+            "name": "Prep & Clean - Start 🚀",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "d8balkJHB",
+            "position": {
+                "x": 660,
+                "y": -1104
+            }
+        },
+        {
+            "name": "ℹ️ What's the retry1 & retry2?\nSome subtitles that are mkv incompatible.  If the remux to mkv fails, we simply try again by changing to a mp4 container, to try and save  the subtitles.  If that doesn't work, we send it back through the stack a 2nd time and remove the subtitles.\nThis is not as targeted as I would like.  Need to compile a list of all offending subtitles so we can target them for extraction or removal more efficiently.",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "irYheUcfv",
+            "position": {
+                "x": 180,
+                "y": -216
+            }
+        },
+        {
+            "name": "Move Extracted Subs out of Cache ⏳",
+            "sourceRepo": "Community",
+            "pluginName": "copyMoveFolderContent",
+            "version": "1.0.0",
+            "inputsDB": {
+                "sourceDirectory": "workingDirectory",
+                "copyOrMove": "move",
+                "outputDirectory": "{{{args.userVariables.library.output_dir_done}}}",
+                "fileExtensions": "srt,ass,sub,idx"
+            },
+            "fpEnabled": true,
+            "id": "nAm2l1adq",
+            "position": {
+                "x": 636,
+                "y": 36
+            }
+        },
+        {
+            "name": "Prep & Clean - Remove Data Streams 📼",
+            "sourceRepo": "Community",
+            "pluginName": "ffmpegCommandRemoveDataStreams",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "cX6BSrPmO",
+            "position": {
+                "x": 876,
+                "y": -780
+            }
+        },
+        {
+            "name": "Prep & Clean - Run MKVPropEdit ⏳ ",
+            "sourceRepo": "Community",
+            "pluginName": "runMkvPropEdit",
+            "version": "1.0.0",
+            "fpEnabled": true,
+            "id": "CRbRhtXaL",
+            "position": {
+                "x": 636,
+                "y": 96
+            }
+        },
+        {
+            "name": "Prep & Clean - Reorder Streams 📼",
+            "sourceRepo": "Community",
+            "pluginName": "ffmpegCommandRorderStreams",
+            "version": "1.0.0",
+            "inputsDB": {
+                "languages": "{{{args.variables.user.config_reorder_streams_lang}}}",
+                "codecs": "{{{args.variables.user.config_reorder_streams_codec}}}",
+                "processOrder": "{{{args.variables.user.config_reorder_streams_order}}}",
+                "channels": "{{{args.variables.user.config_reorder_streams_channels}}}",
+                "streamTypes": "{{{args.variables.user.config_reorder_streams_type}}}"
+            },
+            "fpEnabled": true,
+            "id": "om49ib9os",
+            "position": {
+                "x": 636,
+                "y": -660
+            }
+        },
+        {
+            "name": "Check if mkv",
+            "sourceRepo": "Community",
+            "pluginName": "checkFileExtension",
+            "version": "1.0.0",
+            "id": "zkFN7zCQV",
+            "position": {
+                "x": 660,
+                "y": -936
+            },
+            "fpEnabled": true,
+            "inputsDB": {
+                "extensions": "mkv"
+            }
+        },
+        {
+            "name": "Set Container",
+            "sourceRepo": "Community",
+            "pluginName": "ffmpegCommandSetContainer",
+            "version": "1.0.0",
+            "id": "jxy-DPhXP",
+            "position": {
+                "x": 876,
+                "y": -852
+            },
+            "fpEnabled": true
+        },
+        {
+            "name": "CPU FFmpeg Execute",
+            "sourceRepo": "Community",
+            "pluginName": "ffmpegCommandExecute",
+            "version": "1.0.0",
+            "id": "D5IerAY6K",
+            "position": {
+                "x": 636,
+                "y": -24
+            },
+            "fpEnabled": true
+        },
+        {
+            "name": "Begin Command",
+            "sourceRepo": "Community",
+            "pluginName": "ffmpegCommandStart",
+            "version": "1.0.0",
+            "id": "DgAtVor1x",
+            "position": {
+                "x": 660,
+                "y": -1032
+            },
+            "fpEnabled": true
+        },
+        {
+            "name": "Remove Images",
+            "sourceRepo": "Community",
+            "pluginName": "ffmpegCommandRemoveStreamByProperty",
+            "version": "1.0.0",
+            "id": "rYy6rfVcd",
+            "position": {
+                "x": 636,
+                "y": -576
+            },
+            "fpEnabled": true,
+            "inputsDB": {
+                "valuesToRemove": "mjpeg,png,gif"
+            }
+        },
+        {
+            "name": "Sort & Tag - Check if ts 🔍",
+            "sourceRepo": "Community",
+            "pluginName": "checkFileExtension",
+            "version": "1.0.0",
+            "id": "ngsPVZ0MD",
+            "position": {
+                "x": 696,
+                "y": -1272
+            },
+            "fpEnabled": true,
+            "inputsDB": {
+                "extensions": "ts"
+            }
+        },
+        {
+            "name": "It is TS",
+            "sourceRepo": "Community",
+            "pluginName": "setFlowVariable",
+            "version": "1.0.0",
+            "id": "d6-fDAc-Y",
+            "position": {
+                "x": 612,
+                "y": -1188
+            },
+            "fpEnabled": true,
+            "inputsDB": {
+                "variable": "is_ts",
+                "value": "true"
+            }
+        },
+        {
+            "name": "Require CPU",
+            "sourceRepo": "Community",
+            "pluginName": "tagsWorkerType",
+            "version": "1.0.0",
+            "id": "LPflz81-n",
+            "position": {
+                "x": 696,
+                "y": -1380
+            },
+            "fpEnabled": true,
+            "inputsDB": {
+                "requiredWorkerType": "CPU"
+            }
+        },
+        {
+            "name": "Low Bitrate Check",
+            "sourceRepo": "Community",
+            "pluginName": "customFunction",
+            "version": "1.0.0",
+            "id": "3UPVy622f",
+            "position": {
+                "x": 696,
+                "y": -1560
+            },
+            "fpEnabled": true,
+            "inputsDB": {
+                "code": "module.exports = async (args) => {\n  // debug: dump MediaInfo to logs\n  console.error('mediaInfo dump:', JSON.stringify(args.inputFileObj.mediaInfo, null, 2));\n\n  let bitrate = 0;\n\n  switch (args.inputFileObj.video_resolution) {\n\n    case '480p':\n      bitrate = parseInt(args.userVariables.library.bitrate_480p)\n      break;\n    case '576p':\n      bitrate = parseInt(args.userVariables.library.bitrate_576p);\n      break;\n    case '720p':\n      bitrate = parseInt(args.userVariables.library.bitrate_720p);\n      break;\n    case '1080p':\n      bitrate = parseInt(args.userVariables.library.bitrate_1080p);\n      break;\n    case '1440p':\n      bitrate = parseInt(args.userVariables.library.bitrate_1440p);\n      break;\n    case '4KUHD':\n      bitrate = parseInt(args.userVariables.library.bitrate_4k);\n      break;\n    case 'DCI4K':\n      bitrate = parseInt(args.userVariables.library.bitrate_4k_hdr);\n      break;\n    default:\n      args.jobLog(`Not able to handle ${args.inputFileObj.video_resolution}, starting transcode`);\n      return {\n        outputFileObj: args.inputFileObj,\n        outputNumber: 3,\n        variables: args.variables,\n      };\n  }\n  bitrate *= 1000;\n  args.jobLog(`Given resolution is ${args.inputFileObj.video_resolution}, bitrate is ${bitrate}`);\n\n\n  let hasVideoBitrate = false;\n  let isWithinRange = false;\n  let errorParsingBitRate = false;\n\n  args.inputFileObj.mediaInfo.track.forEach((stream) => {\n      if (stream['@type'].toLowerCase() === 'video') {\n        if (hasVideoBitrate){\n          errorParsingBitRate = true;\n          args.jobLog(`Already found video stream`);\n          return;\n        }\n        if (stream.BitRate) {\n          hasVideoBitrate = true;\n          args.jobLog(`Found video bitrate: ${stream.BitRate}`);\n\n          if (stream.BitRate < bitrate * 1.5) {\n            args.jobLog(`Video does not need to be encoded as bit rate ${stream.BitRate} < ${bitrate} * 1.5`);\n          } else{\n            isWithinRange = true;\n            args.jobLog(`Video needs to be encoded as bit rate ${stream.BitRate} >= ${bitrate} * 1.5`);\n          }\n        }\n      }\n    });\n  \n  if (!hasVideoBitrate || errorParsingBitRate){\n    return {\n        outputFileObj: args.inputFileObj,\n        outputNumber: 3,\n        variables: args.variables,\n      };\n  }\n\n  if (isWithinRange){\n    return {\n        outputFileObj: args.inputFileObj,\n        outputNumber: 1,\n        variables: args.variables,\n      };\n  } else{\n    return {\n        outputFileObj: args.inputFileObj,\n        outputNumber: 2,\n        variables: args.variables,\n      };\n  }\n};\n"
+            }
+        },
+        {
+            "name": "Low Bitrate Check Failed",
+            "sourceRepo": "Community",
+            "pluginName": "resetFlowError",
+            "version": "1.0.0",
+            "id": "a3TzSVgYu",
+            "position": {
+                "x": 840,
+                "y": -1500
+            },
+            "fpEnabled": true
+        },
+        {
+            "name": "Bitrate is too low no need to encode",
+            "sourceRepo": "Community",
+            "pluginName": "comment",
+            "version": "1.0.0",
+            "id": "W4E1_o-sr",
+            "position": {
+                "x": 528,
+                "y": -1500
+            },
+            "fpEnabled": true
+        },
+        {
+            "name": "Input File",
+            "sourceRepo": "Community",
+            "pluginName": "inputFile",
+            "version": "1.0.0",
+            "id": "9Mqs2sAv8",
+            "position": {
+                "x": 696,
+                "y": -1680
+            },
+            "fpEnabled": true,
+            "inputsDB": {
+                "fileAccessChecks": "true"
+            }
+        },
+        {
+            "name": "Not able to identify Original Language",
+            "sourceRepo": "Community",
+            "pluginName": "failFlow",
+            "version": "1.0.0",
+            "id": "ZjNAmiEt8",
+            "position": {
+                "x": 888,
+                "y": -276
+            },
+            "fpEnabled": true
+        },
+        {
+            "name": "Remove Excluded Languages",
+            "sourceRepo": "Community",
+            "pluginName": "customFunction",
+            "version": "1.0.0",
+            "id": "HPwnfPiY1",
+            "position": {
+                "x": 636,
+                "y": -300
+            },
+            "fpEnabled": true,
+            "inputsDB": {
+                "code": "module.exports = async (args) => {\n    const path = require(\"path\");\n\n    let arrLookupUrl = \"\";\n    let host = \"\";\n    let apiKey = \"\";\n    let arr = \"\";\n    let tmdbPath = \"\";\n\n    args.jobLog(`'${args.userVariables.library.audio_language}' are the audio languages we start with`);\n    let desired_languages = [];\n\n\n   \tconst langMap = { \"alias\": { \"abk\": \"ab\", \"aar\": \"aa\", \"afr\": \"af\", \"aka\": \"ak\", \"sqi\": \"sq\", \"amh\": \"am\", \"ara\": \"ar\", \"arg\": \"an\", \"hye\": \"hy\", \"asm\": \"as\", \"ava\": \"av\", \"ave\": \"ae\", \"aym\": \"ay\", \"aze\": \"az\", \"bam\": \"bm\", \"bak\": \"ba\", \"eus\": \"eu\", \"bel\": \"be\", \"ben\": \"bn\", \"bih\": \"bh\", \"bis\": \"bi\", \"bos\": \"bs\", \"bre\": \"br\", \"bul\": \"bg\", \"mya\": \"my\", \"cat\": \"ca\", \"cha\": \"ch\", \"che\": \"ce\", \"chi\": \"zh\", \"cn\": \"zh\", \"nya\": \"ny\", \"chv\": \"cv\", \"cor\": \"kw\", \"cos\": \"co\", \"cre\": \"cr\", \"hrv\": \"hr\", \"ces\": \"cs\", \"dan\": \"da\", \"div\": \"dv\", \"nld\": \"nl\", \"dzo\": \"dz\", \"eng\": \"en\", \"epo\": \"eo\", \"est\": \"et\", \"ewe\": \"ee\", \"fao\": \"fo\", \"fij\": \"fj\", \"fin\": \"fi\", \"fra\": \"fr\", \"ful\": \"ff\", \"glg\": \"gl\", \"kat\": \"ka\", \"deu\": \"de\", \"ell\": \"el\", \"grn\": \"gn\", \"guj\": \"gu\", \"hat\": \"ht\", \"hau\": \"ha\", \"heb\": \"he\", \"her\": \"hz\", \"hin\": \"hi\", \"hmo\": \"ho\", \"hun\": \"hu\", \"ina\": \"ia\", \"ind\": \"id\", \"ile\": \"ie\", \"gle\": \"ga\", \"ibo\": \"ig\", \"ipk\": \"ik\", \"ido\": \"io\", \"isl\": \"is\", \"ita\": \"it\", \"iku\": \"iu\", \"jpn\": \"ja\", \"jav\": \"jv\", \"kal\": \"kl\", \"kan\": \"kn\", \"kau\": \"kr\", \"kas\": \"ks\", \"kaz\": \"kk\", \"khm\": \"km\", \"kik\": \"ki\", \"kin\": \"rw\", \"kir\": \"ky\", \"kom\": \"kv\", \"kon\": \"kg\", \"kor\": \"ko\", \"kur\": \"ku\", \"kua\": \"kj\", \"lat\": \"la\", \"ltz\": \"lb\", \"lug\": \"lg\", \"lim\": \"li\", \"lin\": \"ln\", \"lao\": \"lo\", \"lit\": \"lt\", \"lub\": \"lu\", \"lav\": \"lv\", \"glv\": \"gv\", \"mkd\": \"mk\", \"mlg\": \"mg\", \"msa\": \"ms\", \"mal\": \"ml\", \"mlt\": \"mt\", \"mri\": \"mi\", \"mar\": \"mr\", \"mah\": \"mh\", \"mon\": \"mn\", \"nau\": \"na\", \"nav\": \"nv\", \"nde\": \"nd\", \"nep\": \"ne\", \"ndo\": \"ng\", \"nob\": \"nb\", \"nno\": \"nn\", \"nor\": \"no\", \"iii\": \"ii\", \"nbl\": \"nr\", \"oci\": \"oc\", \"oji\": \"oj\", \"chu\": \"cu\", \"orm\": \"om\", \"ori\": \"or\", \"oss\": \"os\", \"pan\": \"pa\", \"pli\": \"pi\", \"fas\": \"fa\", \"pol\": \"pl\", \"pus\": \"ps\", \"por\": \"pt\", \"que\": \"qu\", \"roh\": \"rm\", \"run\": \"rn\", \"ron\": \"ro\", \"rus\": \"ru\", \"san\": \"sa\", \"srd\": \"sc\", \"snd\": \"sd\", \"sme\": \"se\", \"smo\": \"sm\", \"sag\": \"sg\", \"srp\": \"sr\", \"gla\": \"gd\", \"sna\": \"sn\", \"sin\": \"si\", \"slk\": \"sk\", \"slv\": \"sl\", \"som\": \"so\", \"sot\": \"st\", \"spa\": \"es\", \"sun\": \"su\", \"swa\": \"sw\", \"ssw\": \"ss\", \"swe\": \"sv\", \"tam\": \"ta\", \"tel\": \"te\", \"tgk\": \"tg\", \"tha\": \"th\", \"tir\": \"ti\", \"bod\": \"bo\", \"tuk\": \"tk\", \"tgl\": \"tl\", \"tsn\": \"tn\", \"ton\": \"to\", \"tur\": \"tr\", \"tso\": \"ts\", \"tat\": \"tt\", \"twi\": \"tw\", \"tah\": \"ty\", \"uig\": \"ug\", \"ukr\": \"uk\", \"urd\": \"ur\", \"uzb\": \"uz\", \"ven\": \"ve\", \"vie\": \"vi\", \"vol\": \"vo\", \"wln\": \"wa\", \"cym\": \"cy\", \"wol\": \"wo\", \"fry\": \"fy\", \"xho\": \"xh\", \"yid\": \"yi\", \"yor\": \"yo\", \"zha\": \"za\", \"zho\": \"zh\", \"zul\": \"zu\" }, \"group\": { \"ab\": [\"abk\"], \"aa\": [\"aar\"], \"af\": [\"afr\"], \"ak\": [\"aka\", \"twi\"], \"sq\": [\"sqi\"], \"am\": [\"amh\"], \"ar\": [\"ara\"], \"an\": [\"arg\"], \"hy\": [\"hye\"], \"as\": [\"asm\"], \"av\": [\"ava\"], \"ae\": [\"ave\"], \"ay\": [\"aym\"], \"az\": [\"aze\"], \"bm\": [\"bam\"], \"ba\": [\"bak\"], \"eu\": [\"eus\"], \"be\": [\"bel\"], \"bn\": [\"ben\"], \"bh\": [\"bih\"], \"bi\": [\"bis\"], \"bs\": [\"bos\"], \"br\": [\"bre\"], \"bg\": [\"bul\"], \"my\": [\"mya\"], \"ca\": [\"cat\"], \"ch\": [\"cha\"], \"ce\": [\"che\"], \"ny\": [\"nya\"], \"zh\": [\"zho\", \"chi\", \"cn\"], \"cv\": [\"chv\"], \"kw\": [\"cor\"], \"co\": [\"cos\"], \"cr\": [\"cre\"], \"hr\": [\"hrv\"], \"cs\": [\"ces\"], \"da\": [\"dan\"], \"dv\": [\"div\"], \"nl\": [\"nld\"], \"dz\": [\"dzo\"], \"en\": [\"eng\"], \"eo\": [\"epo\"], \"et\": [\"est\"], \"ee\": [\"ewe\"], \"fo\": [\"fao\"], \"fj\": [\"fij\"], \"fi\": [\"fin\"], \"fr\": [\"fra\"], \"ff\": [\"ful\"], \"gl\": [\"glg\"], \"ka\": [\"kat\"], \"de\": [\"deu\"], \"el\": [\"ell\"], \"gn\": [\"grn\"], \"gu\": [\"guj\"], \"ht\": [\"hat\"], \"ha\": [\"hau\"], \"he\": [\"heb\"], \"hz\": [\"her\"], \"hi\": [\"hin\"], \"ho\": [\"hmo\"], \"hu\": [\"hun\"], \"ia\": [\"ina\"], \"id\": [\"ind\"], \"ie\": [\"ile\"], \"ga\": [\"gle\"], \"ig\": [\"ibo\"], \"ik\": [\"ipk\"], \"io\": [\"ido\"], \"is\": [\"isl\"], \"it\": [\"ita\"], \"iu\": [\"iku\"], \"ja\": [\"jpn\"], \"jv\": [\"jav\"], \"kl\": [\"kal\"], \"kn\": [\"kan\"], \"kr\": [\"kau\"], \"ks\": [\"kas\"], \"kk\": [\"kaz\"], \"km\": [\"khm\"], \"ki\": [\"kik\"], \"rw\": [\"kin\"], \"ky\": [\"kir\"], \"kv\": [\"kom\"], \"kg\": [\"kon\"], \"ko\": [\"kor\"], \"ku\": [\"kur\"], \"kj\": [\"kua\"], \"la\": [\"lat\"], \"lb\": [\"ltz\"], \"lg\": [\"lug\"], \"li\": [\"lim\"], \"ln\": [\"lin\"], \"lo\": [\"lao\"], \"lt\": [\"lit\"], \"lu\": [\"lub\"], \"lv\": [\"lav\"], \"gv\": [\"glv\"], \"mk\": [\"mkd\"], \"mg\": [\"mlg\"], \"ms\": [\"ind\", \"msa\"], \"ml\": [\"mal\"], \"mt\": [\"mlt\"], \"mi\": [\"mri\"], \"mr\": [\"mar\"], \"mh\": [\"mah\"], \"mn\": [\"mon\"], \"na\": [\"nau\"], \"nv\": [\"nav\"], \"nd\": [\"nde\"], \"ne\": [\"nep\"], \"ng\": [\"ndo\"], \"nb\": [\"nob\"], \"nn\": [\"nno\"], \"no\": [\"nno\", \"nob\", \"nor\"], \"ii\": [\"iii\"], \"nr\": [\"nbl\"], \"oc\": [\"oci\"], \"oj\": [\"oji\"], \"cu\": [\"chu\"], \"om\": [\"orm\"], \"or\": [\"ori\"], \"os\": [\"oss\"], \"pa\": [\"pan\"], \"pi\": [\"pli\"], \"fa\": [\"fas\"], \"pl\": [\"pol\"], \"ps\": [\"pus\"], \"pt\": [\"por\"], \"qu\": [\"que\"], \"rm\": [\"roh\"], \"rn\": [\"run\"], \"ro\": [\"ron\"], \"ru\": [\"rus\"], \"sa\": [\"san\"], \"sc\": [\"srd\"], \"sd\": [\"snd\"], \"se\": [\"sme\"], \"sm\": [\"smo\"], \"sg\": [\"sag\"], \"sr\": [\"srp\"], \"gd\": [\"gla\"], \"sn\": [\"sna\"], \"si\": [\"sin\"], \"sk\": [\"slk\"], \"sl\": [\"slv\"], \"so\": [\"som\"], \"st\": [\"sot\"], \"es\": [\"spa\"], \"su\": [\"sun\"], \"sw\": [\"swa\"], \"ss\": [\"ssw\"], \"sv\": [\"swe\"], \"ta\": [\"tam\"], \"te\": [\"tel\"], \"tg\": [\"tgk\"], \"th\": [\"tha\"], \"ti\": [\"tir\"], \"bo\": [\"bod\"], \"tk\": [\"tuk\"], \"tl\": [\"tgl\"], \"tn\": [\"tsn\"], \"to\": [\"ton\"], \"tr\": [\"tur\"], \"ts\": [\"tso\"], \"tt\": [\"tat\"], \"tw\": [\"twi\"], \"ty\": [\"tah\"], \"ug\": [\"uig\"], \"uk\": [\"ukr\"], \"ur\": [\"urd\"], \"uz\": [\"uzb\"], \"ve\": [\"ven\"], \"vi\": [\"vie\"], \"vo\": [\"vol\"], \"wa\": [\"wln\"], \"cy\": [\"cym\"], \"wo\": [\"wol\"], \"fy\": [\"fry\"], \"xh\": [\"xho\"], \"yi\": [\"yid\"], \"yo\": [\"yor\"], \"za\": [\"zha\"], \"zu\": [\"zul\"], \"sh\": [\"bos\", \"hrv\", \"srp\"] } };\n\n\n    for (let i = 0; i < desired_languages.length; i++) {\n        if (desired_languages[i] == \"und\") {\n            continue;\n        }\n\n        const alias = langMap.alias[desired_languages[i]];\n        const aliasGroup = langMap.group[alias];\n        const group = langMap.group[desired_languages[i]];\n\n        if (!alias && !group) {\n            args.jobLog(`Unable to find language ${desired_languages[i]}, alias is ${alias}, group is ${group}, aliasGroup is ${aliasGroup}`);\n            return {\n                outputFileObj: args.inputFileObj,\n                outputNumber: 2,\n                variables: args.variables,\n            };\n        }\n\n        if (alias && !aliasGroup) {\n            args.jobLog(`alias ${alias} has no group`);\n            return {\n                outputFileObj: args.inputFileObj,\n                outputNumber: 2,\n                variables: args.variables,\n            };\n        }\n\n        extraLangs = [];\n\n        if (alias) {\n            extraLangs.push(alias);\n            extraLangs.push(...aliasGroup);\n        }\n\n        if (group) {\n            extraLangs.push(...group);\n        }\n\n        extraLangs.forEach(lang => {\n            if (!desired_languages.includes(lang)) {\n                desired_languages.push(lang);\n            }\n        });\n    }\n\n    function isCommentary(stream) {\n        if (stream.tags?.title) {\n            const title = stream.tags.title.toLowerCase();\n\n            if (title.includes(\"commentary\") || title.includes(\"sdh\") || title.includes(\"description\")) {\n                return true;\n            }\n        }\n        return false;\n    }\n\n    function isExcludedLanguage(stream) {\n        if (stream.tags?.language) {\n            if (!desired_languages.includes(stream.tags.language)) {\n                return true;\n            }\n        }\n\n        return false;\n    }\n\n    function nonOriginal(stream) {\n        return stream.disposition?.original != 1\n    }\n\n    function isDub(stream) {\n        return stream.disposition?.dub == 1\n    }\n\n    function safeRemove(condition, streamGroup, baseStreams, filters) {\n        baseStreams = baseStreams.filter(stream => !stream.removed);\n        filteredStreams = baseStreams;\n\n        filters.forEach(filter => {\n            filteredStreams = filteredStreams.filter(filter)\n        });\n\n        if (filteredStreams.length == baseStreams.length) {\n            args.jobLog(`Cannot remove streams that are ${condition} since that applies to all ${streamGroup}`);\n            return;\n        }\n\n        filteredStreams.forEach(remove(condition));\n    }\n\n    function remove(reason){\n        function inner(stream){\n            args.jobLog(`Removing stream ${stream.index} since it is a ${reason}`);\n            args.variables.ffmpegCommand.shouldProcess = true;\n            stream.removed = true;\n        }\n\n        return inner;\n    }\n\n\n\n    let audioStreams = args.variables.ffmpegCommand.streams.filter(stream => stream.codec_type == \"audio\");\n\n    safeRemove(\"Commentary\", \"Audio Streams\", audioStreams, [isCommentary]);\n    safeRemove(\"Non Original Audio with excluded language\", \"Audio Streams\", audioStreams, [nonOriginal, isExcludedLanguage]);\n    safeRemove(\"Dub with excluded language\", \"Audio Streams\", audioStreams, [isDub, isExcludedLanguage]);\n\n\n    const subtitles = args.variables.ffmpegCommand.streams.filter(stream => stream.codec_type == \"subtitle\");\n\n    subtitles.filter(isExcludedLanguage).forEach(remove(\"subtitle with excluded language\"));\n    subtitles.filter(isCommentary).forEach(remove(\"commentary subtitle\"));\n\n    return {\n        outputFileObj: args.inputFileObj,\n        outputNumber: 1,\n        variables: args.variables,\n    };\n}"
+            }
+        },
+        {
+            "name": "Remove all but highest channel count per lang in opus",
+            "sourceRepo": "Community",
+            "pluginName": "customFunction",
+            "version": "1.0.0",
+            "id": "JoeTvrKK-",
+            "position": {
+                "x": 636,
+                "y": -180
+            },
+            "fpEnabled": true,
+            "inputsDB": {
+                "code": "module.exports = async (args) => {\n  const baseCutoffBitratePerChannel = parseInt(args.userVariables.library.bitrate_audio_cutoff);\n  const baseBitratePerChannel = parseInt(args.userVariables.library.bitrate_audio);\n\n  const groupedByLang = args.variables.ffmpegCommand.streams\n    .filter(stream => stream.codec_type === 'audio' && !stream.removed)\n    .reduce((groups, stream) => {\n        const key = stream.tags.language;\n        if (!groups[key]) {\n          groups[key] = [];\n        }\n        groups[key].push(stream);\n        return groups;\n      }, \n    {});\n  \n  Object.entries(groupedByLang).forEach(([lang, group]) => {\n    group.sort((a, b) => b.channels - a.channels);\n    const langAudio = group[0];\n\n    args.jobLog(`Highest channel count for ${lang} is ${langAudio.channels}`);\n    \n    group.slice(1).forEach(stream => {\n      args.jobLog(`Deleting stream with channel count ${stream.channels} and lang ${lang}`);\n      stream.removed = true;\n    });\n\n    if (langAudio.codec_name == 'opus' || langAudio.codec_name == 'libopus'){\n      args.jobLog(`Audio for ${lang} is already using opus`);\n      return;\n    }\n\n    const tracks = args?.inputFileObj?.mediaInfo?.track;\n    let inputBitrate = tracks?.find((x) => x.StreamOrder === langAudio.index.toString())?.BitRate;\n\n    if (!inputBitrate){\n      args.jobLog(`Audio for ${lang} has no bitrate in metadata`);\n    }\n\n    if (inputBitrate && inputBitrate < baseCutoffBitratePerChannel * langAudio.channels){\n      args.jobLog(`Audio for ${lang} is under channel cut off for bitrate`);\n      return;\n    }\n\n    langAudio.outputArgs.push('-c:{outputIndex}', \"libopus\");\n    langAudio.outputArgs.push('-ac:a:{outputIndex}', `${langAudio.channels}`);\n    langAudio.outputArgs.push(`-b:a:{outputTypeIndex}`, `${baseBitratePerChannel * langAudio.channels}k`);\n  });\n\n  return {\n    outputFileObj: args.inputFileObj,\n    outputNumber: 1,\n    variables: args.variables,\n  };\n}"
+            }
+        },
+        {
+            "name": "Get Highest Channel Count Failed",
+            "sourceRepo": "Community",
+            "pluginName": "failFlow",
+            "version": "1.0.0",
+            "id": "JZwMqZuna",
+            "position": {
+                "x": 888,
+                "y": -156
+            },
+            "fpEnabled": true
+        },
+        {
+            "name": "Extract Subtitles",
+            "sourceRepo": "Community",
+            "pluginName": "customFunction",
+            "version": "1.0.0",
+            "id": "ZjTpG58F9",
+            "position": {
+                "x": 636,
+                "y": -84
+            },
+            "fpEnabled": true,
+            "inputsDB": {
+                "code": "module.exports = async (args) => {\n  const fs = require('fs');\n\n  args.variables.ffmpegCommand.streams.forEach(stream => {\n    if (stream.codec_name != \"subrip\"){\n      return;\n    }\n\n    if (stream.removed){\n      return;\n    }\n\n    stream.removed = true;\n    args.variables.ffmpegCommand.shouldProcess = true;\n\n    let lang = '';\n    let title = 'none';\n\n    if (stream && stream.tags && stream.tags.language) {\n      lang = stream.tags.language;\n    }\n\n    if (stream && stream.tags && stream.tags.title) {\n      title = stream.tags.title;\n      if (title.toLowerCase().includes('commentary') || title.toLowerCase().includes('description')) {\n        args.jobLog(`Skipping stream as it's title is ${title}`);\n        return;\n      }\n    }\n\n    const originalFileName = args.originalLibraryFile?._id ?? '';\n\n    let subsFile = originalFileName.split('.');\n    subsFile[subsFile.length - 2] += `.${lang}`;\n    subsFile[subsFile.length - 1] = 'srt';\n    subsFile = subsFile.join('.');\n\n    if (fs.existsSync(`${subsFile}`)){\n      args.jobLog(`File exists, skipping ${title}`);\n    }\n\n    stream.removed = false;\n    stream.outputArgs.push(subsFile);\n  });\n\n  return {\n    outputFileObj: args.inputFileObj,\n    outputNumber: 1,\n    variables: args.variables,\n  };\n}"
+            }
+        },
+        {
+            "name": "Fail Flow",
+            "sourceRepo": "Community",
+            "pluginName": "failFlow",
+            "version": "1.0.0",
+            "id": "3oMo7K6AP",
+            "position": {
+                "x": 864,
+                "y": -60
+            },
+            "fpEnabled": true
+        },
+        {
+            "name": "Remove secondary video streams",
+            "sourceRepo": "Community",
+            "pluginName": "customFunction",
+            "version": "1.0.0",
+            "id": "SKBFr2Z_g",
+            "position": {
+                "x": 636,
+                "y": -492
+            },
+            "fpEnabled": true,
+            "inputsDB": {
+                "code": "module.exports = async (args) => {\n    let videos = args.variables.ffmpegCommand.streams.filter(stream=> stream.codec_type == \"video\");\n\n    if (videos.length > 1){\n        const defaultVideos = videos.filter(stream=> stream.disposition.default == 1);\n\n        if (defaultVideos.length == 1){\n            videos.filter(stream=> stream.disposition.default != 1).forEach((stream)=>{\n                args.variables.ffmpegCommand.shouldProcess = true;\n                stream.removed = true;\n            })\n        } else{\n            return {\n                outputFileObj: args.inputFileObj,\n                outputNumber: 2,\n                variables: args.variables,\n            };\n        }\n    }\n\n    return {\n        outputFileObj: args.inputFileObj,\n        outputNumber: 1,\n        variables: args.variables,\n    };\n}"
+            }
+        },
+        {
+            "name": "Unable to Remove Secondary Videos",
+            "sourceRepo": "Community",
+            "pluginName": "failFlow",
+            "version": "1.0.0",
+            "id": "jlkp9yeP1",
+            "position": {
+                "x": 876,
+                "y": -420
+            },
+            "fpEnabled": true
+        }
+    ],
+    "flowEdges": [
+        {
+            "source": "zkFN7zCQV",
+            "sourceHandle": "2",
+            "target": "jxy-DPhXP",
+            "targetHandle": null,
+            "id": "fBnW4mCBv"
+        },
+        {
+            "source": "jxy-DPhXP",
+            "sourceHandle": "1",
+            "target": "cX6BSrPmO",
+            "targetHandle": null,
+            "id": "9yAErXV3A"
+        },
+        {
+            "source": "cX6BSrPmO",
+            "sourceHandle": "1",
+            "target": "om49ib9os",
+            "targetHandle": null,
+            "id": "K7UbNZdVr"
+        },
+        {
+            "source": "zkFN7zCQV",
+            "sourceHandle": "1",
+            "target": "om49ib9os",
+            "targetHandle": null,
+            "id": "zIzNKy3HO"
+        },
+        {
+            "source": "DgAtVor1x",
+            "sourceHandle": "1",
+            "target": "zkFN7zCQV",
+            "targetHandle": null,
+            "id": "0FMwdsP5-"
+        },
+        {
+            "source": "om49ib9os",
+            "sourceHandle": "1",
+            "target": "rYy6rfVcd",
+            "targetHandle": null,
+            "id": "MHT64Xzx7"
+        },
+        {
+            "source": "ngsPVZ0MD",
+            "sourceHandle": "1",
+            "target": "d6-fDAc-Y",
+            "targetHandle": null,
+            "id": "eAx7BVqXW"
+        },
+        {
+            "source": "ngsPVZ0MD",
+            "sourceHandle": "2",
+            "target": "d8balkJHB",
+            "targetHandle": null,
+            "id": "G3btr8IOu"
+        },
+        {
+            "source": "d6-fDAc-Y",
+            "sourceHandle": "1",
+            "target": "d8balkJHB",
+            "targetHandle": null,
+            "id": "7zA3psY15"
+        },
+        {
+            "source": "3UPVy622f",
+            "sourceHandle": "1",
+            "target": "LPflz81-n",
+            "targetHandle": null,
+            "id": "7aGERCuOl"
+        },
+        {
+            "source": "3UPVy622f",
+            "sourceHandle": "3",
+            "target": "LPflz81-n",
+            "targetHandle": null,
+            "id": "fBpUrmUrB"
+        },
+        {
+            "source": "3UPVy622f",
+            "sourceHandle": "err1",
+            "target": "a3TzSVgYu",
+            "targetHandle": null,
+            "id": "2czh57X9O"
+        },
+        {
+            "source": "a3TzSVgYu",
+            "sourceHandle": "1",
+            "target": "LPflz81-n",
+            "targetHandle": null,
+            "id": "eDirzrLKD"
+        },
+        {
+            "source": "3UPVy622f",
+            "sourceHandle": "2",
+            "target": "W4E1_o-sr",
+            "targetHandle": null,
+            "id": "lu5bDlW4h"
+        },
+        {
+            "source": "9Mqs2sAv8",
+            "sourceHandle": "1",
+            "target": "3UPVy622f",
+            "targetHandle": null,
+            "id": "4Y6Oo8jEt"
+        },
+        {
+            "source": "HPwnfPiY1",
+            "sourceHandle": "2",
+            "target": "ZjNAmiEt8",
+            "targetHandle": null,
+            "id": "XUX5_1bRY"
+        },
+        {
+            "source": "HPwnfPiY1",
+            "sourceHandle": "err1",
+            "target": "ZjNAmiEt8",
+            "targetHandle": null,
+            "id": "S0dz-pAAX"
+        },
+        {
+            "source": "HPwnfPiY1",
+            "sourceHandle": "1",
+            "target": "JoeTvrKK-",
+            "targetHandle": null,
+            "id": "NLeKU7OMp"
+        },
+        {
+            "source": "JoeTvrKK-",
+            "sourceHandle": "err1",
+            "target": "JZwMqZuna",
+            "targetHandle": null,
+            "id": "eotGQ883D"
+        },
+        {
+            "source": "ZjTpG58F9",
+            "sourceHandle": "err1",
+            "target": "3oMo7K6AP",
+            "targetHandle": null,
+            "id": "7jK033T_r"
+        },
+        {
+            "source": "ZjTpG58F9",
+            "sourceHandle": "1",
+            "target": "D5IerAY6K",
+            "targetHandle": null,
+            "id": "ki71AWBCt"
+        },
+        {
+            "source": "JoeTvrKK-",
+            "sourceHandle": "1",
+            "target": "ZjTpG58F9",
+            "targetHandle": null,
+            "id": "9uIg8ugpK"
+        },
+        {
+            "source": "D5IerAY6K",
+            "sourceHandle": "1",
+            "target": "nAm2l1adq",
+            "targetHandle": null,
+            "id": "Wfzc0QQs2"
+        },
+        {
+            "source": "nAm2l1adq",
+            "sourceHandle": "1",
+            "target": "CRbRhtXaL",
+            "targetHandle": null,
+            "id": "8jAFxc2P9"
+        },
+        {
+            "source": "d8balkJHB",
+            "sourceHandle": "1",
+            "target": "DgAtVor1x",
+            "targetHandle": null,
+            "id": "TP-sxQa7G"
+        },
+        {
+            "source": "LPflz81-n",
+            "sourceHandle": "1",
+            "target": "ngsPVZ0MD",
+            "targetHandle": null,
+            "id": "XcFuXRWFs"
+        },
+        {
+            "source": "rYy6rfVcd",
+            "sourceHandle": "1",
+            "target": "SKBFr2Z_g",
+            "targetHandle": null,
+            "id": "1r2BKZSh6"
+        },
+        {
+            "source": "SKBFr2Z_g",
+            "sourceHandle": "1",
+            "target": "HPwnfPiY1",
+            "targetHandle": null,
+            "id": "8qkWxEh6k"
+        },
+        {
+            "source": "SKBFr2Z_g",
+            "sourceHandle": "err1",
+            "target": "jlkp9yeP1",
+            "targetHandle": null,
+            "id": "Peeo-IR3n"
+        },
+        {
+            "source": "SKBFr2Z_g",
+            "sourceHandle": "2",
+            "target": "jlkp9yeP1",
+            "targetHandle": null,
+            "id": "_mnqgllYx"
+        },
+        {
+            "source": "CRbRhtXaL",
+            "sourceHandle": "1",
+            "target": "_iFkU1C17",
+            "targetHandle": null,
+            "id": "qFlViZRkq"
+        }
+    ]
+}
